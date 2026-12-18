@@ -101,8 +101,8 @@
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.11"></script>
     {% endif %}
     {%- comment -%} END REQUIRE HEAD {%- endcomment -%}
-    
-    
+
+
     <!-- SCRIPTs-->
     <script src="{{ '/assets/js/dropdown.js' | prepend: site.baseurl }}"></script>
     <script src="{{ '/assets/js/main.js' | prepend: site.baseurl }}"></script>
@@ -334,14 +334,14 @@ else {
     {% unless page.permalink == "/" or page.name == "404.md" %}
     window.onscroll = function() {scrollFunction()};
     {% endunless %}
-    
+
     function scrollFunction() {
         if (document.body.scrollTop > 96 || document.documentElement.scrollTop > 96) {
             document.getElementById("navbarpsa").classList.add("bluenavbar");
         } else {
             document.getElementById("navbarpsa").classList.remove("bluenavbar");
         }
-    } 
+    }
 }
 </script>
 
@@ -457,7 +457,7 @@ else {
             <span>
                 GitHub
             </span>
-            </a>            
+            </a>
         </div>
         </div>
         <!-- /SOCIAL -->
@@ -480,5 +480,52 @@ else {
     {% endif %}
     {%- comment -%} END REQUIRE END {%- endcomment -%}
 
+    <style>
+        #api-notice {
+            width: min(36rem, calc(100% - 2rem));
+            max-height: calc(100% - 2rem);
+            padding: 2rem;
+            border: 0;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
+        }
+        #api-notice::backdrop {
+            background: rgba(0, 0, 0, 0.6);
+        }
+        #api-notice h2 {
+            padding: 0;
+            margin: 0 0 1.25rem;
+        }
+        #api-notice h3 {
+            padding: 0;
+            margin: 1.25rem 0 0.5rem;
+        }
+        #api-notice p + p {
+            margin-top: 0.5rem;
+        }
+        #api-notice form {
+            margin-top: 1.5rem;
+            text-align: right;
+        }
+    </style>
+    <dialog id="api-notice" aria-labelledby="api-notice-title">
+        <h2 id="api-notice-title" class="title is-4">Looking for Stellantis APIs?</h2>
+        <h3 class="title is-5">Business customers</h3>
+        <p>Fleets, rental and leasing companies, TSPs, B2B2C, insurers, governments: Mobilisights is your contact for Stellantis connected vehicle data.</p>
+        <p><a href="https://www.mobilisights.com/en/contact-us.html">Contact Mobilisights</a></p>
+        <h3 class="title is-5">Private individuals</h3>
+        <p>Find all available APIs and general information on the <a href="https://developer.groupe-psa.io/cloud-api-capabilities/">Stellantis Cloud Capabilities website</a>. Need something more specific? Use the <a href="https://developer.groupe-psa.io/contact-us/">contact form</a>.</p>
+        <form method="dialog">
+            <button type="submit" class="button is-psablue">Close</button>
+        </form>
+    </dialog>
+    <script>
+        window.addEventListener("load", function () {
+            if (!window.sessionStorage.getItem("apiNoticeShown")) {
+                document.getElementById("api-notice").showModal();
+                window.sessionStorage.setItem("apiNoticeShown", "true");
+            }
+        });
+    </script>
     </body>
 </html>
